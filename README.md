@@ -8,10 +8,10 @@ Six orchestration patterns, simple → advanced, built with [LangChain.js](https
 
 ```sh
 npm install
-cp .env.example .env   # add your ANTHROPIC_API_KEY
+cp .env.example .env   # add your OPENAI_API_KEY
 ```
 
-Requires Node ≥ 20. Default model is `claude-sonnet-5`; set `MODEL=claude-haiku-4-5` in `.env` for cheaper/faster workshop runs.
+Requires Node ≥ 20. Default model is `gpt-4o-mini`; set `MODEL` in `.env` to switch, or `OPENAI_BASE_URL` to point at any OpenAI-compatible endpoint (Ollama, vLLM, Groq, Together, OpenRouter).
 
 ## Run
 

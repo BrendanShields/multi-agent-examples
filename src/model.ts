@@ -1,18 +1,23 @@
 import "./env";
-import { ChatAnthropic } from "@langchain/anthropic";
+import { ChatOpenAI } from "@langchain/openai";
 
-export const MODEL = process.env.MODEL ?? "claude-sonnet-5";
+export const MODEL = process.env.MODEL ?? "gpt-4o-mini";
 
 /**
  * One place every pattern gets its LLM from.
  *
+ * Uses any OpenAI-compatible endpoint. Set OPENAI_BASE_URL to point at a
+ * local server (Ollama, llama.cpp, vLLM) or another provider (Groq,
+ * Together, OpenRouter); leave it unset for OpenAI itself.
+ *
  * The apiKey fallback lets the visualizer start and draw graphs without a
  * key — actual LLM calls will fail with a clear auth error until
- * ANTHROPIC_API_KEY is set (see .env.example).
+ * OPENAI_API_KEY is set (see .env.example).
  */
 export const llm = (temperature = 0.3) =>
-  new ChatAnthropic({
+  new ChatOpenAI({
     model: MODEL,
     temperature,
-    apiKey: process.env.ANTHROPIC_API_KEY ?? "unset-see-env-example",
+    apiKey: process.env.OPENAI_API_KEY ?? "unset-see-env-example",
+    configuration: { baseURL: process.env.OPENAI_BASE_URL },
   });

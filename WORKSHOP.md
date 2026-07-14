@@ -1,6 +1,6 @@
 # Workshop: Multi-Agent Orchestration with LangGraph.js
 
-~2.5h hands-on. Everyone needs: Node ≥ 20, an Anthropic API key, and setup done (`README.md`).
+~2.5h hands-on. Everyone needs: Node ≥ 20, an OpenAI API key, and setup done (`README.md`).
 
 ## Agenda
 
@@ -43,6 +43,6 @@ Add a third agent `editor` (plain LLM node) that the supervisor can route to aft
 
 ## Facilitator notes
 
-- `MODEL=claude-haiku-4-5` keeps a room of 30 fast and cheap; switch to the default `claude-sonnet-5` for the closing demo where output quality shows.
+- `MODEL=gpt-4o-mini` (the default) keeps a room of 30 fast and cheap; switch to `MODEL=gpt-4o` for the closing demo where output quality shows.
 - Pattern 06's `search` tool is a canned corpus (`CORPUS` in the file) — deterministic and offline-friendly; swap in a real search tool only if wifi and budget allow.
 - The three predictable crashes (missing reducer, name collision, recursion limit) are *teaching moments* — exercise 03 triggers one deliberately. The `langgraph-debug` skill has the full table.

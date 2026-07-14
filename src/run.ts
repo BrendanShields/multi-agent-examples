@@ -24,8 +24,8 @@ if (!pattern) {
   console.error(`Unknown pattern "${idArg}". Try: npm start -- --list`);
   process.exit(1);
 }
-if (!process.env.ANTHROPIC_API_KEY) {
-  console.error("ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key.");
+if (!process.env.OPENAI_API_KEY) {
+  console.error("OPENAI_API_KEY is not set. Copy .env.example to .env and add your key.");
   process.exit(1);
 }
 

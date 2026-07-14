@@ -12,7 +12,7 @@ Every pattern is one file in `src/patterns/` exporting a `Pattern` (see `src/pat
 1. **State**: `Annotation.Root({...})` with at least `input: Annotation<string>` and `output: Annotation<string>`. The CLI and visualizer read `output` as the deliverable.
 2. **Node names must not equal state keys** — LangGraph throws at build time. Use verbs for nodes, nouns for state.
 3. Any state key written by **parallel branches needs a reducer** (`{ reducer: (a, b) => a.concat(b), default: () => [] }`).
-4. Get the LLM from `llm()` in `src/model.ts` — never construct `ChatAnthropic` directly.
+4. Get the LLM from `llm()` in `src/model.ts` — never construct `ChatOpenAI` directly.
 5. Loops need a **guard** (iteration counter in state) so the graph always terminates.
 6. Comment the file like the existing ones: a header block (WHAT / WHEN TO USE / KEY LANGGRAPH IDEAS) — the comments are workshop material.
 

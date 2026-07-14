@@ -12,7 +12,7 @@ Check the symptom table first — workshop attendees hit the same six failures.
 | `INVALID_CONCURRENT_GRAPH_UPDATE` | Parallel branches wrote the same state key that has no reducer | Add `Annotation<T[]>({ reducer: (a,b) => a.concat(b), default: () => [] })` — see `03-parallel.ts` |
 | `GraphRecursionError` / hits recursion limit | A cycle with no working exit condition | Add/fix a loop guard in state (see `iterations` in `05-evaluator.ts`, `MAX_AGENT_TURNS` in `06-supervisor.ts`) |
 | `X is already being used as a state attribute` (at startup) | Node name equals a state key | Rename the node (verbs) or the key (nouns) |
-| `401` / `authentication_error` | `ANTHROPIC_API_KEY` missing or wrong | `cp .env.example .env`, add the key, restart. Key comes from `.env` via `src/env.ts` |
+| `401` / `authentication_error` | `OPENAI_API_KEY` missing or wrong | `cp .env.example .env`, add the key, restart. Key comes from `.env` via `src/env.ts` |
 | Node "ran" but state didn't change | Node returned the wrong shape | Nodes must return a **partial state object** (`{ output: "..." }`), not a bare string |
 | Worker got `undefined` payload (pattern 04) | `Send("worker", payload)` shape doesn't match what the worker reads | The worker receives the Send payload as its whole argument — keep shapes in sync |
 

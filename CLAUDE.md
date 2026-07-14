@@ -6,7 +6,7 @@ Teaching repo: six orchestration patterns in `src/patterns/`, ordered simple →
 
 - Pattern state always has `input: string` and ends with `output: string` set.
 - Node names are verbs and must not equal state keys (LangGraph throws).
-- All LLMs come from `llm()` in `src/model.ts` — never construct `ChatAnthropic` elsewhere.
+- All LLMs come from `llm()` in `src/model.ts` — never construct `ChatOpenAI` elsewhere.
 - Parallel-written state keys need reducers; loops need guards in state.
 - New patterns: one file in `src/patterns/`, registered in `src/patterns/index.ts` — use the `add-pattern` skill.
 - Header comments (WHAT / WHEN TO USE / KEY LANGGRAPH IDEAS) are workshop material — keep them accurate when editing.

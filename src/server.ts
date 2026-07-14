@@ -55,9 +55,9 @@ const server = createServer(async (req, res) => {
     const send = (event: string, data: unknown) =>
       res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
 
-    if (!process.env.ANTHROPIC_API_KEY) {
+    if (!process.env.OPENAI_API_KEY) {
       send("error", {
-        message: "ANTHROPIC_API_KEY is not set. Copy .env.example to .env, add your key, restart the server.",
+        message: "OPENAI_API_KEY is not set. Copy .env.example to .env, add your key, restart the server.",
       });
       res.end();
       return;
@@ -97,6 +97,6 @@ const server = createServer(async (req, res) => {
 const port = Number(process.env.PORT ?? 3000);
 server.listen(port, () => {
   console.log(`\n🧩 Orchestration visualizer → http://localhost:${port}\n`);
-  if (!process.env.ANTHROPIC_API_KEY)
-    console.log("⚠  ANTHROPIC_API_KEY not set — graphs will render, but runs will fail until you create .env\n");
+  if (!process.env.OPENAI_API_KEY)
+    console.log("⚠  OPENAI_API_KEY not set — graphs will render, but runs will fail until you create .env\n");
 });
